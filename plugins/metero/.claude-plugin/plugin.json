@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "metero",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Claude Mod showing context meter above the input in Claude Code with token usage and cost in USD",
   "author": {
     "name": "Imran Shaikh",

@@ -7,7 +7,7 @@
     "email": "imran@coderstea.in"
   },
   "metadata": {
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {
@@ -35,7 +35,7 @@
     {
       "name": "metero",
       "description": "Claude Mod showing context meter above the input in Claude Code with token usage and cost in USD",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Imran Shaikh",
         "email": "imran@coderstea.in"

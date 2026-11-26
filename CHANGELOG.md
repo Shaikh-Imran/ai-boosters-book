@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - 2026-11-27
+
+### Changed
+
+- `metero` (`0.2.0`):
+  - Added git branch and uncommitted change count indicator (`±N`, or short SHA on detached HEAD)
+  - Added live mid-turn updates (2s polling while main turn or subagents are active, plus `turn.step` redraws) and subagent transcript view support
+  - Improved responsive UI rendering across terminal widths (bar shrinks from 20 to 8 cells before dropping trailing segments, single-line `nowrap` layout, compact model names)
+
 ## [0.3.0] - 2026-11-12
 
 ### Added

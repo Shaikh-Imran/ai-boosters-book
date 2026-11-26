@@ -4,7 +4,7 @@
   <h1>s10i-claude-plugins</h1>
 
   <p>
-    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-blue.svg" alt="Version" /></a>
+    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-blue.svg" alt="Version" /></a>
     <a href="https://claude.ai/code"><img src="https://img.shields.io/badge/Claude_Code-Plugin-6B4FBB?logo=anthropic&logoColor=white" alt="Claude Code Plugin" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT" /></a>
     <a href="#available-plugins"><img src="https://img.shields.io/badge/plugins-5-orange.svg" alt="Plugins" /></a>
@@ -60,7 +60,7 @@ git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
 |---|---|---|---|
 | [`noti-toasti-mac`](./plugins/noti-toasti-mac) | Native macOS notifications with sound when Claude Code needs attention — shows agent name, project, and path | macOS | `/plugin install noti-toasti-mac@s10i-claude-plugins` |
 | [`noti-toasti-windows`](./plugins/noti-toasti-windows) | Native Windows toast notifications with sound when Claude Code needs attention — supports WSL | Windows / WSL | `/plugin install noti-toasti-windows@s10i-claude-plugins` |
-| [`metero`](./plugins/metero) | Live context meter above the prompt — tokens, cost, model, and rate limits with a color-coded bar | Any | `/plugin install metero@s10i-claude-plugins` |
+| [`metero`](./plugins/metero) | Live context meter above the prompt — tokens, cost, model, rate limits, and git branch with responsive layout | Any | `/plugin install metero@s10i-claude-plugins` |
 | [`namer-cr`](./plugins/namer-cr) | Prompts for a session name (git-branch-aware) and chat color on startup | Any | `/plugin install namer-cr@s10i-claude-plugins` |
 | [`ai-no`](./plugins/ai-no) | Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural prose | Any | `/plugin install ai-no@s10i-claude-plugins` |
 
@@ -90,7 +90,7 @@ Fires native Windows toast banners with sound whenever Claude Code needs user in
 
 ### [metero](./plugins/metero)
 
-Renders a live context usage bar above the input prompt. Shows token count, context window percentage, session cost in USD, active model, and rate limit status. Color shifts green → yellow → red as context fills. Updates after every turn.
+Renders a live context usage bar above the input prompt. Shows token count, context window percentage, session cost in USD, active model, rate limit status, and current git branch with uncommitted change count. Color shifts green → yellow → red as context fills. Updates live mid-turn (and when viewing subagents) and adapts cleanly to different terminal widths.
 
 ```bash
 /plugin install metero@s10i-claude-plugins

@@ -4,6 +4,10 @@ Native Windows toast notifications with sound when Claude Code needs your attent
 
 Works on both Windows and WSL.
 
+## Preview
+
+![noti-toasti-windows notification](../../assets/noti-toasti-windows-notification.png)
+
 ## Features
 
 - 🔔 Windows 10/11 toast banners via WinRT `ToastNotificationManager`

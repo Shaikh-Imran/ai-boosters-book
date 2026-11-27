@@ -4,6 +4,10 @@ Native macOS Notification Center alerts with sound when Claude Code needs your a
 
 Displays the agent name, working directory, and event reason in every notification.
 
+## Preview
+
+![noti-toasti-mac notification](../../assets/noti-toasti-mac-notification.png)
+
 ## Features
 
 - 🔔 macOS banner notifications via JXA (`osascript`)

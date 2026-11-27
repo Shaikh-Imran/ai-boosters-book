@@ -72,6 +72,8 @@ git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
 
 Fires native macOS Notification Center banners with sound whenever Claude Code needs user input or triggers a notification. Includes agent name, working directory, and project name in every alert. Zero external dependencies — uses built-in `osascript` (JXA).
 
+![noti-toasti-mac notification](./assets/noti-toasti-mac-notification.png)
+
 ```bash
 /plugin install noti-toasti-mac@s10i-claude-plugins
 ```
@@ -81,6 +83,8 @@ Fires native macOS Notification Center banners with sound whenever Claude Code n
 ### [noti-toasti-windows](./plugins/noti-toasti-windows)
 
 Fires native Windows toast banners with sound whenever Claude Code needs user input or triggers a notification. Uses WinRT `ToastNotificationManager` via PowerShell. Auto-detects WSL and converts paths with `wslpath`.
+
+![noti-toasti-windows notification](./assets/noti-toasti-windows-notification.png)
 
 ```bash
 /plugin install noti-toasti-windows@s10i-claude-plugins
@@ -92,6 +96,14 @@ Fires native Windows toast banners with sound whenever Claude Code needs user in
 
 Renders a live context usage bar above the input prompt. Shows token count, context window percentage, session cost in USD, active model, rate limit status, and current git branch with uncommitted change count. Color shifts green → yellow → red as context fills. Updates live mid-turn (and when viewing subagents) and adapts cleanly to different terminal widths.
 
+**Wide terminal:**
+
+![metero wide terminal](./assets/metero-borader-size.png)
+
+**Narrow terminal (responsive layout):**
+
+![metero narrow terminal](./assets/metero-smaller-window-size.png)
+
 ```bash
 /plugin install metero@s10i-claude-plugins
 ```
@@ -101,6 +113,14 @@ Renders a live context usage bar above the input prompt. Shows token count, cont
 ### [namer-cr](./plugins/namer-cr)
 
 On startup, prompts you to name the session and pick a chat color. Suggests names from the git branch and folder name. Non-blocking — runs after session start.
+
+**Session name prompt:**
+
+![namer-cr session name prompt](./assets/namer-cr-session-name-option.png)
+
+**Chat color prompt:**
+
+![namer-cr chat color prompt](./assets/namer-cr-session-color-option.png)
 
 ```bash
 /plugin install namer-cr@s10i-claude-plugins

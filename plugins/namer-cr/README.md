@@ -4,6 +4,16 @@ Prompts you to name your Claude Code session and pick a chat color on startup.
 
 Suggests names based on the current git branch and folder name.
 
+## Preview
+
+**Session name prompt:**
+
+![namer-cr session name prompt](../../assets/namer-cr-session-name-option.png)
+
+**Chat color prompt:**
+
+![namer-cr chat color prompt](../../assets/namer-cr-session-color-option.png)
+
 ## Features
 
 - 🏷️ Prompts for a session name on startup or when resuming an unnamed session

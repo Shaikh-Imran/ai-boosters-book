@@ -4,6 +4,16 @@ Live context usage meter rendered above the Claude Code input prompt.
 
 Shows token count, context window percentage, session cost in USD, model name, rate limit status, and git branch/changes — updated live mid-turn and adapted to your terminal width.
 
+## Preview
+
+**Wide terminal:**
+
+![metero wide terminal](../../assets/metero-borader-size.png)
+
+**Narrow terminal (responsive layout):**
+
+![metero narrow terminal](../../assets/metero-smaller-window-size.png)
+
 ## Features
 
 - 📊 Color-coded progress bar (green → yellow → red) based on context usage

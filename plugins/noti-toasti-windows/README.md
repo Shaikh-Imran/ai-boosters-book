@@ -23,8 +23,8 @@ Works on both Windows and WSL.
 ## Install
 
 ```bash
-/plugin marketplace add shaikh-imran/s10i-claude-plugins
-/plugin install noti-toasti-windows@s10i-claude-plugins
+/plugin marketplace add shaikh-imran/ai-boosters-book
+/plugin install noti-toasti-windows@ai-boosters-book
 ```
 
 Local:

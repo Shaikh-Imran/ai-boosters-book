@@ -1,4 +1,4 @@
-# s10i Agent Plugins
+# ai-boosters-book
 
 Cross-platform productivity skills and notification hooks for AI coding agents.
 
@@ -45,7 +45,7 @@ The following plugins require Claude Code's TSX UI runtime and are excluded from
 - **namer-cr**: session naming and chat color picker on startup (`$.ui.ask`, `$.command.run`)
 - **metero**: live context meter above the prompt (`ui.render`)
 
-Install these via Claude Code: `/plugin install <name>@s10i-claude-plugins`
+Install these via Claude Code: `/plugin install <name>@ai-boosters-book`
 
 ## Build & test
 

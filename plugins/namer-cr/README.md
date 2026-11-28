@@ -24,8 +24,8 @@ Suggests names based on the current git branch and folder name.
 ## Install
 
 ```bash
-/plugin marketplace add shaikh-imran/s10i-claude-plugins
-/plugin install namer-cr@s10i-claude-plugins
+/plugin marketplace add shaikh-imran/ai-boosters-book
+/plugin install namer-cr@ai-boosters-book
 ```
 
 Local:

@@ -16,8 +16,8 @@ Designed for drafting, editing, and reviewing prose in pull requests, documentat
 Via marketplace:
 
 ```bash
-/plugin marketplace add shaikh-imran/s10i-claude-plugins
-/plugin install ai-no@s10i-claude-plugins
+/plugin marketplace add shaikh-imran/ai-boosters-book
+/plugin install ai-no@ai-boosters-book
 ```
 
 Local installation:

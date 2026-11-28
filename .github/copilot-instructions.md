@@ -1,4 +1,4 @@
-# s10i Agent Plugins: Copilot Instructions
+# ai-boosters-book: Copilot Instructions
 
 This repository provides cross-platform productivity skills for AI coding agents.
 

@@ -23,8 +23,8 @@ Displays the agent name, working directory, and event reason in every notificati
 ## Install
 
 ```bash
-/plugin marketplace add shaikh-imran/s10i-claude-plugins
-/plugin install noti-toasti-mac@s10i-claude-plugins
+/plugin marketplace add shaikh-imran/ai-boosters-book
+/plugin install noti-toasti-mac@ai-boosters-book
 ```
 
 Local:

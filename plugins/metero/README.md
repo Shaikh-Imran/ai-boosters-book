@@ -30,8 +30,8 @@ Shows token count, context window percentage, session cost in USD, model name, r
 ## Install
 
 ```bash
-/plugin marketplace add shaikh-imran/s10i-claude-plugins
-/plugin install metero@s10i-claude-plugins
+/plugin marketplace add shaikh-imran/ai-boosters-book
+/plugin install metero@ai-boosters-book
 ```
 
 ## How It Works

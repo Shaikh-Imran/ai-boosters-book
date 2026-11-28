@@ -1,5 +1,5 @@
 {
-  "description": "s10i notification hooks for Codex (native Windows — copy to .codex/hooks.json or ~/.codex/hooks.json)",
+  "description": "ai-boosters-book notification hooks for Codex (native Windows — copy to .codex/hooks.json or ~/.codex/hooks.json)",
   "hooks": {
     "Stop": [
       {

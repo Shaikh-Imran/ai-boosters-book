@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Renamed the marketplace to `ai-boosters-book`
 - Updated `plugins/build-bouncer/skills/build-bouncer/SKILL.md` so non-Claude harnesses fall back directly to `../../references/*.md` when the `build-bouncer` subagent is unavailable
 - Kept `metero` and `namer-cr` scoped to `.claude-plugin/marketplace.json` only
 

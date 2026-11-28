@@ -15,8 +15,8 @@ Run build, test, restore, lint, or clean commands via a dedicated Haiku subagent
 Via marketplace:
 
 ```bash
-/plugin marketplace add shaikh-imran/s10i-claude-plugins
-/plugin install build-bouncer@s10i-claude-plugins
+/plugin marketplace add shaikh-imran/ai-boosters-book
+/plugin install build-bouncer@ai-boosters-book
 ```
 
 Local installation:

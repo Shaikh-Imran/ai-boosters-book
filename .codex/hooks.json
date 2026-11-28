@@ -1,5 +1,5 @@
 {
-  "description": "s10i notification hooks for Codex (macOS, WSL, Linux)",
+  "description": "ai-boosters-book notification hooks for Codex (macOS, WSL, Linux)",
   "hooks": {
     "Stop": [
       {

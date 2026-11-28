@@ -1,7 +1,7 @@
 {
-  "name": "s10i-agent-plugins",
+  "name": "ai-boosters-book",
   "interface": {
-    "displayName": "s10i Agent Plugins"
+    "displayName": "AI Boosters Book"
   },
   "plugins": [
     {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "s10i-claude-plugins",
+  "name": "ai-boosters-book",
   "description": "Collection of Claude plugins to Boost the productivity.",
   "owner": {
     "name": "Imran Shaikh",

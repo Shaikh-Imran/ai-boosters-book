@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="assets/icon-1.png" alt="s10i-claude-plugin-icon" width="360" />
+  <img src="assets/icon-1.png" alt="ai-boosters-book-icon" width="360" />
 
-  <h1>s10i-claude-plugins</h1>
+  <h1>ai-boosters-book</h1>
 
   <p>
     <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-blue.svg" alt="Version" /></a>
@@ -57,7 +57,7 @@ These skills follow the [Agent Skills](https://agentskills.io) open standard and
 Every shared plugin lives once under `plugins/` with no symlinks or duplicated `SKILL.md` files. Platform catalogs and discovery configs point directly into `plugins/`:
 
 ```text
-s10i-claude-plugins/
+ai-boosters-book/
 ├── .claude-plugin/marketplace.json     # Claude Code catalog (all 6 plugins)
 ├── .agents/plugins/marketplace.json    # OpenAI Codex catalog (portable plugins)
 ├── .agents/skills.json                 # Antigravity skill paths -> plugins/*/skills
@@ -95,7 +95,7 @@ s10i-claude-plugins/
 ## Adding this Marketplace
 
 ```bash
-/plugin marketplace add shaikh-imran/s10i-claude-plugins
+/plugin marketplace add shaikh-imran/ai-boosters-book
 ```
 
 ### Alternate way to Add this Marketplace
@@ -103,11 +103,11 @@ s10i-claude-plugins/
 Clone and Add via Local Path. This can be useful if you want to make changes to the plugins or if you are behind a firewall.
 
 ```bash
-git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
+git clone https://github.com/shaikh-imran/ai-boosters-book.git
 ```
 
 ```bash
-/plugin marketplace add /path/to/s10i-claude-plugins
+/plugin marketplace add /path/to/ai-boosters-book
 ```
 
 ---
@@ -119,8 +119,8 @@ git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
 Skills load directly from `plugins/ai-no/skills` and `plugins/build-bouncer/skills` via `.agents/skills.json`, and workspace `Stop` notifications run via `.agents/hooks.json`.
 
 ```bash
-git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
-cd s10i-claude-plugins
+git clone https://github.com/shaikh-imran/ai-boosters-book.git
+cd ai-boosters-book
 ```
 
 On native Windows (without bash), set `"noti-toasti-mac": { "enabled": false }` and `"noti-toasti-windows": { "enabled": true }` in `.agents/hooks.json`.
@@ -189,12 +189,12 @@ These plugins use Claude Code's plugin system (hooks, mods, subagents). For cros
 
 | Plugin | Description | Platform | Install |
 |---|---|---|---|
-| [`noti-toasti-mac`](./plugins/noti-toasti-mac) | Native macOS notifications with sound when Claude Code needs attention — shows agent name, project, and path | macOS | `/plugin install noti-toasti-mac@s10i-claude-plugins` |
-| [`noti-toasti-windows`](./plugins/noti-toasti-windows) | Native Windows toast notifications with sound when Claude Code needs attention — supports WSL | Windows / WSL | `/plugin install noti-toasti-windows@s10i-claude-plugins` |
-| [`metero`](./plugins/metero) | Live context meter above the prompt — tokens, cost, model, rate limits, and git branch with responsive layout | Any | `/plugin install metero@s10i-claude-plugins` |
-| [`namer-cr`](./plugins/namer-cr) | Prompts for a session name (git-branch-aware) and chat color on startup | Any | `/plugin install namer-cr@s10i-claude-plugins` |
-| [`ai-no`](./plugins/ai-no) | Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural prose | Any | `/plugin install ai-no@s10i-claude-plugins` |
-| [`build-bouncer`](./plugins/build-bouncer) | Runs build, test, restore, lint, and clean commands via a Haiku subagent with error-only output | Any | `/plugin install build-bouncer@s10i-claude-plugins` |
+| [`noti-toasti-mac`](./plugins/noti-toasti-mac) | Native macOS notifications with sound when Claude Code needs attention — shows agent name, project, and path | macOS | `/plugin install noti-toasti-mac@ai-boosters-book` |
+| [`noti-toasti-windows`](./plugins/noti-toasti-windows) | Native Windows toast notifications with sound when Claude Code needs attention — supports WSL | Windows / WSL | `/plugin install noti-toasti-windows@ai-boosters-book` |
+| [`metero`](./plugins/metero) | Live context meter above the prompt — tokens, cost, model, rate limits, and git branch with responsive layout | Any | `/plugin install metero@ai-boosters-book` |
+| [`namer-cr`](./plugins/namer-cr) | Prompts for a session name (git-branch-aware) and chat color on startup | Any | `/plugin install namer-cr@ai-boosters-book` |
+| [`ai-no`](./plugins/ai-no) | Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural prose | Any | `/plugin install ai-no@ai-boosters-book` |
+| [`build-bouncer`](./plugins/build-bouncer) | Runs build, test, restore, lint, and clean commands via a Haiku subagent with error-only output | Any | `/plugin install build-bouncer@ai-boosters-book` |
 
 ---
 
@@ -207,7 +207,7 @@ Fires native macOS Notification Center banners with sound whenever Claude Code n
 ![noti-toasti-mac notification](./assets/noti-toasti-mac-notification.png)
 
 ```bash
-/plugin install noti-toasti-mac@s10i-claude-plugins
+/plugin install noti-toasti-mac@ai-boosters-book
 ```
 
 → [Docs](./plugins/noti-toasti-mac/README.md)
@@ -219,7 +219,7 @@ Fires native Windows toast banners with sound whenever Claude Code needs user in
 ![noti-toasti-windows notification](./assets/noti-toasti-windows-notification.png)
 
 ```bash
-/plugin install noti-toasti-windows@s10i-claude-plugins
+/plugin install noti-toasti-windows@ai-boosters-book
 ```
 
 → [Docs](./plugins/noti-toasti-windows/README.md)
@@ -237,7 +237,7 @@ Renders a live context usage bar above the input prompt. Shows token count, cont
 ![metero narrow terminal](./assets/metero-smaller-window-size.png)
 
 ```bash
-/plugin install metero@s10i-claude-plugins
+/plugin install metero@ai-boosters-book
 ```
 
 → [Docs](./plugins/metero/README.md)
@@ -255,7 +255,7 @@ On startup, prompts you to name the session and pick a chat color. Suggests name
 ![namer-cr chat color prompt](./assets/namer-cr-session-color-option.png)
 
 ```bash
-/plugin install namer-cr@s10i-claude-plugins
+/plugin install namer-cr@ai-boosters-book
 ```
 
 → [Docs](./plugins/namer-cr/README.md)
@@ -265,7 +265,7 @@ On startup, prompts you to name the session and pick a chat color. Suggests name
 A skill that Removes AI writing patterns, empty corporate buzzwords, and robotic phrasing from text. Rewrites prose (PRs, documentation, emails, messages) to sound direct and human while preserving all factual content, code, and identifiers.
 
 ```bash
-/plugin install ai-no@s10i-claude-plugins
+/plugin install ai-no@ai-boosters-book
 ```
 
 → [Docs](./plugins/ai-no/README.md)
@@ -275,7 +275,7 @@ A skill that Removes AI writing patterns, empty corporate buzzwords, and robotic
 Delegates build, test, restore, lint, and clean commands (`npm`/`yarn`/`pnpm`/`bun`, `dotnet`, Maven, Gradle, Go, Cargo, `pip`/`pytest`, `make`/CMake) to a dedicated Haiku subagent with quiet flags and error-only output, keeping verbose info and progress logs out of your main context.
 
 ```bash
-/plugin install build-bouncer@s10i-claude-plugins
+/plugin install build-bouncer@ai-boosters-book
 ```
 
 → [Docs](./plugins/build-bouncer/README.md)

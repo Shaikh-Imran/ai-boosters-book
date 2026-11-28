@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/icon-1.png" alt="ai-boosters-book-icon" width="360" />
+  <img src="assets/icon-2.png" alt="ai-boosters-book-icon" width="360" />
 
   <h1>ai-boosters-book</h1>
 

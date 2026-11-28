@@ -9,29 +9,29 @@
     <a href="https://antigravity.google"><img src="https://img.shields.io/badge/Antigravity-Skill-4285F4?logo=google&logoColor=white" alt="Antigravity Skill" /></a>
     <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Standard-00B4D8" alt="Agent Skills Standard" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT" /></a>
-    <a href="#available-plugins"><img src="https://img.shields.io/badge/plugins-6-orange.svg" alt="Plugins" /></a>
-    <a href="#available-plugins"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" alt="Platform" /></a>
+    <a href="#available-plugins-claude-code"><img src="https://img.shields.io/badge/plugins-6-orange.svg" alt="Plugins" /></a>
+    <a href="#available-plugins-claude-code"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" alt="Platform" /></a>
   </p>
 
   <p>
     Productivity plugins and skills for AI coding agents by <b>Imran Shaikh</b> (<a href="https://github.com/shaikh-imran">@Shaikh-Imran</a>).
   </p>
   <p>
-    Works with <a href="https://claude.ai/code">Claude Code</a> · <a href="https://antigravity.google">Antigravity</a> · <a href="https://github.com/openai/codex">Codex</a> · <a href="https://opencode.ai">OpenCode</a> · <a href="https://cursor.com">Cursor</a> · <a href="https://github.com/features/copilot">Copilot</a> and any tool supporting the <a href="https://agentskills.io">Agent Skills</a> standard.
+    Works with <a href="https://claude.ai/code">Claude Code</a>, <a href="https://antigravity.google">Antigravity</a>, <a href="https://github.com/openai/codex">Codex</a>, <a href="https://opencode.ai">OpenCode</a>, <a href="https://cursor.com">Cursor</a>, <a href="https://github.com/features/copilot">Copilot</a>, and other tools that support the <a href="https://agentskills.io">Agent Skills</a> standard.
   </p>
 </div>
 
 ---
 
-## Table of Contents
+## Table of contents
 
-- [Cross-platform skills (all tools)](#cross-platform-skills)
+- [Cross-platform skills](#cross-platform-skills)
 - [Notification hooks across harnesses](#notification-hooks-across-harnesses)
-- [Adding this Marketplace (Claude Code)](#adding-this-marketplace)
-  - [Alternate way to Add this Marketplace](#alternate-way-to-add-this-marketplace)
+- [Adding this marketplace (Claude Code)](#adding-this-marketplace-claude-code)
+  - [Add from a local path](#add-from-a-local-path)
 - [Using with other AI tools](#using-with-other-ai-tools)
-- [Available Plugins (Claude Code)](#available-plugins-claude-code)
-- [Plugin Details (Claude Code)](#plugin-details-claude-code)
+- [Available plugins (Claude Code)](#available-plugins-claude-code)
+- [Plugin details (Claude Code)](#plugin-details-claude-code)
   - [noti-toasti-mac](#noti-toasti-mac)
   - [noti-toasti-windows](#noti-toasti-windows)
   - [metero](#metero)
@@ -45,16 +45,16 @@
 
 ## Cross-platform skills
 
-These skills follow the [Agent Skills](https://agentskills.io) open standard and work in **any** tool that discovers `SKILL.md` files, including Antigravity, Claude Code, Codex, OpenCode, Cursor, Copilot, and others.
+These skills follow the [Agent Skills](https://agentskills.io) standard. They work in Antigravity, Claude Code, Codex, OpenCode, Cursor, Copilot, and other tools that read `SKILL.md` files.
 
 | Skill | Description | Location |
 |---|---|---|
-| [`ai-no`](./plugins/ai-no/skills/ai-no/SKILL.md) | Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural prose | `plugins/ai-no/skills/ai-no/` |
-| [`build-bouncer`](./plugins/build-bouncer/skills/build-bouncer/SKILL.md) | Runs build, test, lint, and clean commands with quiet flags and error-only output across 7 ecosystems | `plugins/build-bouncer/skills/build-bouncer/` |
+| [`ai-no`](./plugins/ai-no/skills/ai-no/SKILL.md) | Removes AI writing patterns and filler from prose without changing facts, tone, or code | `plugins/ai-no/skills/ai-no/` |
+| [`build-bouncer`](./plugins/build-bouncer/skills/build-bouncer/SKILL.md) | Runs build, test, restore, lint, and clean commands with quiet flags and error-only output across 7 ecosystems | `plugins/build-bouncer/skills/build-bouncer/` |
 
 ### Marketplace and plugin layout
 
-Every shared plugin lives once under `plugins/` with no symlinks or duplicated `SKILL.md` files. Platform catalogs and discovery configs point directly into `plugins/`:
+Shared plugins live under `plugins/` with no symlinks or duplicated `SKILL.md` files. Each tool's catalog or config points into `plugins/`:
 
 ```text
 ai-boosters-book/
@@ -72,35 +72,33 @@ ai-boosters-book/
     └── skills/<name>/SKILL.md          # Single shared skill instructions
 ```
 
-`namer-cr` and `metero` rely on Claude Code's TSX UI API (`$.ui.ask`, `ui.render`) and remain listed only in `.claude-plugin/marketplace.json`.
+`namer-cr` and `metero` require Claude Code's TSX UI API (`$.ui.ask`, `ui.render`), so only `.claude-plugin/marketplace.json` lists them.
 
 ---
 
 ## Notification hooks across harnesses
 
-`noti-toasti-mac` and `noti-toasti-windows` include hook configs for Antigravity, Codex, Cursor, and OpenCode alongside Claude Code. `noti-toasti-mac.sh` sends `osascript` banners on macOS and delegates to `noti-toasti-windows.ps1` on WSL.
+`noti-toasti-mac` and `noti-toasti-windows` include hook configs for Claude Code, Antigravity, Codex, Cursor, and OpenCode. `noti-toasti-mac.sh` shows `osascript` banners on macOS and calls `noti-toasti-windows.ps1` on WSL.
 
-| Harness | Config file | Event(s) hooked | Notes |
+| Harness | Config file | Hooked events | Notes |
 |---|---|---|---|
-| **Claude Code** | `plugins/noti-toasti-*/hooks/hooks.json` | `Notification` | Installed via `/plugin install` |
-| **Antigravity** | `.agents/hooks.json` or `plugins/noti-toasti-*/hooks.json` | `Stop` | Enable `noti-toasti-windows` in `.agents/hooks.json` on native Windows |
-| **OpenAI Codex** | `.codex/hooks.json` and `.codex-plugin/hooks.json` | `Stop`, `PermissionRequest` | Copy `.codex/hooks.windows.json` over `.codex/hooks.json` on native Windows; approve via `/hooks` |
-| **Cursor** | `.cursor/hooks.json` and `.cursor-plugin/hooks.json` | `stop` | Copy `.cursor/hooks.windows.json` over `.cursor/hooks.json` on native Windows |
-| **OpenCode** | `.opencode/plugins/noti-toasti.js` | `session.idle`, `session.error`, `permission.asked` | Auto-detects macOS, Windows, and WSL |
-
-> **Claude Code only:** `namer-cr` and `metero` require Claude Code's TSX UI API (`$.ui.ask`, `ui.render`) and are excluded from cross-platform catalogs.
+| Claude Code | `plugins/noti-toasti-*/hooks/hooks.json` | `Notification` | Installed with `/plugin install` |
+| Antigravity | `.agents/hooks.json` or `plugins/noti-toasti-*/hooks.json` | `Stop` | Enable `noti-toasti-windows` in `.agents/hooks.json` on native Windows |
+| OpenAI Codex | `.codex/hooks.json` and `.codex-plugin/hooks.json` | `Stop`, `PermissionRequest` | Copy `.codex/hooks.windows.json` over `.codex/hooks.json` on native Windows; approve with `/hooks` |
+| Cursor | `.cursor/hooks.json` and `.cursor-plugin/hooks.json` | `stop` | Copy `.cursor/hooks.windows.json` over `.cursor/hooks.json` on native Windows |
+| OpenCode | `.opencode/plugins/noti-toasti.js` | `session.idle`, `session.error`, `permission.asked` | Detects macOS, Windows, and WSL |
 
 ---
 
-## Adding this Marketplace
+## Adding this marketplace (Claude Code)
 
 ```bash
 /plugin marketplace add shaikh-imran/ai-boosters-book
 ```
 
-### Alternate way to Add this Marketplace
+### Add from a local path
 
-Clone and Add via Local Path. This can be useful if you want to make changes to the plugins or if you are behind a firewall.
+Clone the repo in your terminal and add the local directory in Claude Code if you want to edit the plugins or work behind a firewall.
 
 ```bash
 git clone https://github.com/shaikh-imran/ai-boosters-book.git
@@ -116,7 +114,7 @@ git clone https://github.com/shaikh-imran/ai-boosters-book.git
 
 ### Antigravity / Gemini CLI
 
-Skills load directly from `plugins/ai-no/skills` and `plugins/build-bouncer/skills` via `.agents/skills.json`, and workspace `Stop` notifications run via `.agents/hooks.json`.
+Antigravity loads skills from `plugins/ai-no/skills` and `plugins/build-bouncer/skills` through `.agents/skills.json`, and runs workspace `Stop` notifications through `.agents/hooks.json`.
 
 ```bash
 git clone https://github.com/shaikh-imran/ai-boosters-book.git
@@ -125,7 +123,7 @@ cd ai-boosters-book
 
 On native Windows (without bash), set `"noti-toasti-mac": { "enabled": false }` and `"noti-toasti-windows": { "enabled": true }` in `.agents/hooks.json`.
 
-To install globally for all workspaces:
+To install globally:
 
 ```bash
 # Skills
@@ -141,7 +139,7 @@ cp -r plugins/noti-toasti-mac ~/.gemini/config/plugins/noti-toasti-mac
 
 ### OpenAI Codex
 
-Codex discovers the repo catalog via `.agents/plugins/marketplace.json` (using each plugin's `.codex-plugin/plugin.json`) and workspace hooks via `.codex/hooks.json` (`Stop`, `PermissionRequest`). Run `/hooks` in Codex to trust project hooks.
+Codex reads the repo catalog from `.agents/plugins/marketplace.json` and each plugin's `.codex-plugin/plugin.json`, and loads workspace hooks from `.codex/hooks.json` (`Stop`, `PermissionRequest`). Run `/hooks` in Codex to trust project hooks.
 
 On native Windows without bash, copy `.codex/hooks.windows.json` over `.codex/hooks.json`.
 
@@ -153,11 +151,11 @@ cp -r plugins/build-bouncer/skills/build-bouncer ~/.codex/skills/build-bouncer
 mkdir -p ~/.codex/references && cp -r plugins/build-bouncer/references/* ~/.codex/references/
 ```
 
-For global Codex notifications, copy `plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh` (or `noti-toasti-windows.ps1`) and point `~/.codex/hooks.json` at its path with `--harness codex`.
+For global Codex notifications, copy `plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh` (or `noti-toasti-windows.ps1`) and point `~/.codex/hooks.json` to it with `--harness codex`.
 
 ### OpenCode
 
-OpenCode reads skills directly from `plugins/*/skills` via `opencode.json` and notification hooks from `.opencode/plugins/noti-toasti.js` (auto-detects macOS, Windows, and WSL).
+OpenCode reads skills from `plugins/*/skills` through `opencode.json` and notification hooks from `.opencode/plugins/noti-toasti.js`, which detects macOS, Windows, and WSL.
 
 To install globally:
 
@@ -171,38 +169,38 @@ cp .opencode/plugins/noti-toasti.js ~/.config/opencode/plugins/noti-toasti.js
 
 ### Cursor
 
-Cursor discovers plugins from `.cursor-plugin/marketplace.json` (using each plugin's `.cursor-plugin/plugin.json`), project instructions from `AGENTS.md`, and turn completion notifications from `.cursor/hooks.json`. On native Windows without bash, copy `.cursor/hooks.windows.json` over `.cursor/hooks.json`.
+Cursor reads plugins from `.cursor-plugin/marketplace.json` and each plugin's `.cursor-plugin/plugin.json`. It loads project instructions from `AGENTS.md` and turn completion notifications from `.cursor/hooks.json`. On native Windows without bash, copy `.cursor/hooks.windows.json` over `.cursor/hooks.json`.
 
 ### GitHub Copilot
 
 Copilot reads `.github/copilot-instructions.md`, which points to `plugins/ai-no/skills/ai-no/SKILL.md` and `plugins/build-bouncer/skills/build-bouncer/SKILL.md`.
 
-### Any other Agent Skills-compatible tool
+### Other Agent Skills tools
 
-Point the tool's skill discovery path at `plugins/ai-no/skills` and `plugins/build-bouncer/skills` (or copy the `plugins/<name>/` directory).
+Point the tool's skill discovery path at `plugins/ai-no/skills` and `plugins/build-bouncer/skills`, or copy the `plugins/<name>/` directory.
 
 ---
 
-## Available Plugins (Claude Code)
+## Available plugins (Claude Code)
 
-These plugins use Claude Code's plugin system (hooks, mods, subagents). For cross-platform skills usable in any tool, see [Cross-platform skills](#cross-platform-skills) above.
+These plugins use Claude Code's plugin system (hooks, mods, subagents). For skills that work outside Claude Code, see [Cross-platform skills](#cross-platform-skills).
 
 | Plugin | Description | Platform | Install |
 |---|---|---|---|
-| [`noti-toasti-mac`](./plugins/noti-toasti-mac) | Native macOS notifications with sound when Claude Code needs attention — shows agent name, project, and path | macOS | `/plugin install noti-toasti-mac@ai-boosters-book` |
-| [`noti-toasti-windows`](./plugins/noti-toasti-windows) | Native Windows toast notifications with sound when Claude Code needs attention — supports WSL | Windows / WSL | `/plugin install noti-toasti-windows@ai-boosters-book` |
-| [`metero`](./plugins/metero) | Live context meter above the prompt — tokens, cost, model, rate limits, and git branch with responsive layout | Any | `/plugin install metero@ai-boosters-book` |
-| [`namer-cr`](./plugins/namer-cr) | Prompts for a session name (git-branch-aware) and chat color on startup | Any | `/plugin install namer-cr@ai-boosters-book` |
-| [`ai-no`](./plugins/ai-no) | Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural prose | Any | `/plugin install ai-no@ai-boosters-book` |
-| [`build-bouncer`](./plugins/build-bouncer) | Runs build, test, restore, lint, and clean commands via a Haiku subagent with error-only output | Any | `/plugin install build-bouncer@ai-boosters-book` |
+| [`noti-toasti-mac`](./plugins/noti-toasti-mac) | Sends macOS notifications with sound, agent name, project, and path when Claude Code needs attention | macOS | `/plugin install noti-toasti-mac@ai-boosters-book` |
+| [`noti-toasti-windows`](./plugins/noti-toasti-windows) | Sends Windows toast notifications with sound when Claude Code needs attention (supports WSL) | Windows / WSL | `/plugin install noti-toasti-windows@ai-boosters-book` |
+| [`metero`](./plugins/metero) | Shows tokens, cost, model, rate limits, and git branch in a live bar above the prompt and adjusts to terminal width | Any | `/plugin install metero@ai-boosters-book` |
+| [`namer-cr`](./plugins/namer-cr) | Prompts for a session name and chat color on startup, with suggestions from the git branch | Any | `/plugin install namer-cr@ai-boosters-book` |
+| [`ai-no`](./plugins/ai-no) | Removes AI writing patterns and filler from prose without changing facts, tone, or code | Any | `/plugin install ai-no@ai-boosters-book` |
+| [`build-bouncer`](./plugins/build-bouncer) | Runs build, test, restore, lint, and clean commands in a Haiku subagent with error-only output | Any | `/plugin install build-bouncer@ai-boosters-book` |
 
 ---
 
-## Plugin Details (Claude Code)
+## Plugin details (Claude Code)
 
 ### [noti-toasti-mac](./plugins/noti-toasti-mac)
 
-Fires native macOS Notification Center banners with sound whenever Claude Code needs user input or triggers a notification. Includes agent name, working directory, and project name in every alert. Zero external dependencies — uses built-in `osascript` (JXA).
+Sends native macOS Notification Center banners with sound when Claude Code needs user input or triggers a notification. Each alert includes the agent name, working directory, and project name. It uses built-in `osascript` (JXA) and requires no external dependencies.
 
 ![noti-toasti-mac notification](./assets/noti-toasti-mac-notification.png)
 
@@ -210,11 +208,11 @@ Fires native macOS Notification Center banners with sound whenever Claude Code n
 /plugin install noti-toasti-mac@ai-boosters-book
 ```
 
-→ [Docs](./plugins/noti-toasti-mac/README.md)
+See [noti-toasti-mac docs](./plugins/noti-toasti-mac/README.md).
 
 ### [noti-toasti-windows](./plugins/noti-toasti-windows)
 
-Fires native Windows toast banners with sound whenever Claude Code needs user input or triggers a notification. Uses WinRT `ToastNotificationManager` via PowerShell. Auto-detects WSL and converts paths with `wslpath`.
+Sends native Windows toast banners with sound when Claude Code needs user input or triggers a notification. It calls WinRT `ToastNotificationManager` from PowerShell, detects WSL, and converts paths with `wslpath`.
 
 ![noti-toasti-windows notification](./assets/noti-toasti-windows-notification.png)
 
@@ -222,17 +220,17 @@ Fires native Windows toast banners with sound whenever Claude Code needs user in
 /plugin install noti-toasti-windows@ai-boosters-book
 ```
 
-→ [Docs](./plugins/noti-toasti-windows/README.md)
+See [noti-toasti-windows docs](./plugins/noti-toasti-windows/README.md).
 
 ### [metero](./plugins/metero)
 
-Renders a live context usage bar above the input prompt. Shows token count, context window percentage, session cost in USD, active model, rate limit status, and current git branch with uncommitted change count. Color shifts green → yellow → red as context fills. Updates live mid-turn (and when viewing subagents) and adapts cleanly to different terminal widths.
+Metero draws a live context usage bar above the input prompt. The bar shows the token count, context window percentage, session cost in USD, active model, rate limit status, and current git branch with uncommitted change count. Its color shifts from green to yellow to red as the context fills. It updates mid-turn (including when you view subagents) and adjusts to terminal width.
 
-**Wide terminal:**
+Wide terminal:
 
 ![metero wide terminal](./assets/metero-borader-size.png)
 
-**Narrow terminal (responsive layout):**
+Narrow terminal (responsive layout):
 
 ![metero narrow terminal](./assets/metero-smaller-window-size.png)
 
@@ -240,17 +238,17 @@ Renders a live context usage bar above the input prompt. Shows token count, cont
 /plugin install metero@ai-boosters-book
 ```
 
-→ [Docs](./plugins/metero/README.md)
+See [metero docs](./plugins/metero/README.md).
 
 ### [namer-cr](./plugins/namer-cr)
 
-On startup, prompts you to name the session and pick a chat color. Suggests names from the git branch and folder name. Non-blocking — runs after session start.
+At startup, namer-cr asks you to name the session and pick a chat color. It suggests names from the git branch and folder name, and runs without blocking the session.
 
-**Session name prompt:**
+Session name prompt:
 
 ![namer-cr session name prompt](./assets/namer-cr-session-name-option.png)
 
-**Chat color prompt:**
+Chat color prompt:
 
 ![namer-cr chat color prompt](./assets/namer-cr-session-color-option.png)
 
@@ -258,32 +256,33 @@ On startup, prompts you to name the session and pick a chat color. Suggests name
 /plugin install namer-cr@ai-boosters-book
 ```
 
-→ [Docs](./plugins/namer-cr/README.md)
+See [namer-cr docs](./plugins/namer-cr/README.md).
 
 ### [ai-no](./plugins/ai-no)
 
-A skill that Removes AI writing patterns, empty corporate buzzwords, and robotic phrasing from text. Rewrites prose (PRs, documentation, emails, messages) to sound direct and human while preserving all factual content, code, and identifiers.
+This skill removes AI writing patterns and filler from text. It rewrites PRs, documentation, emails, and messages into direct prose while keeping the facts, code, and identifiers intact.
 
 ```bash
 /plugin install ai-no@ai-boosters-book
 ```
 
-→ [Docs](./plugins/ai-no/README.md)
+See [ai-no docs](./plugins/ai-no/README.md).
 
 ### [build-bouncer](./plugins/build-bouncer)
 
-Delegates build, test, restore, lint, and clean commands (`npm`/`yarn`/`pnpm`/`bun`, `dotnet`, Maven, Gradle, Go, Cargo, `pip`/`pytest`, `make`/CMake) to a dedicated Haiku subagent with quiet flags and error-only output, keeping verbose info and progress logs out of your main context.
+build-bouncer runs build, test, restore, lint, and clean commands (`npm`/`yarn`/`pnpm`/`bun`, `dotnet`, Maven, Gradle, Go, Cargo, `pip`/`pytest`, `make`/CMake) in a Haiku subagent. It passes quiet flags and returns only errors so verbose build and progress logs stay out of your main context.
 
 ```bash
 /plugin install build-bouncer@ai-boosters-book
 ```
 
-→ [Docs](./plugins/build-bouncer/README.md)
+See [build-bouncer docs](./plugins/build-bouncer/README.md).
 
 ---
 
 ## Changelog
-[Changelog](./CHANGELOG.md)
+
+See [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 

@@ -1,0 +1,29 @@
+{
+  "name": "noti-toasti-mac",
+  "version": "0.1.0",
+  "description": "macOS native banner notifications with sound and agent context when user input is needed or a turn stops (delegates to Windows toast on WSL).",
+  "author": {
+    "name": "Imran Shaikh",
+    "email": "imran@coderstea.in"
+  },
+  "homepage": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "repository": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "notification",
+    "macos",
+    "toast",
+    "banner",
+    "sound"
+  ],
+  "hooks": "./.codex-plugin/hooks.json",
+  "interface": {
+    "displayName": "noti-toasti-mac",
+    "shortDescription": "Native macOS notifications with sound on Stop and PermissionRequest",
+    "longDescription": "Displays macOS Notification Center alerts with sound when Codex stops or requests permission, and delegates to noti-toasti-windows on WSL.",
+    "developerName": "Imran Shaikh",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read"],
+    "websiteURL": "https://github.com/shaikh-imran/s10i-claude-plugins"
+  }
+}

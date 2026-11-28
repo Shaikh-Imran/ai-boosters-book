@@ -1,0 +1,28 @@
+{
+  "description": "s10i notification hooks for Codex (native Windows — copy to .codex/hooks.json or ~/.codex/hooks.json)",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File plugins\\noti-toasti-windows\\scripts\\noti-toasti-windows.ps1 -Harness codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File plugins\\noti-toasti-windows\\scripts\\noti-toasti-windows.ps1 -Harness codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

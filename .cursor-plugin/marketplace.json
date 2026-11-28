@@ -1,0 +1,32 @@
+{
+  "name": "s10i-agent-plugins",
+  "owner": {
+    "name": "Imran Shaikh",
+    "email": "imran@coderstea.in"
+  },
+  "metadata": {
+    "description": "Cross-platform productivity skills and notification hooks for AI coding agents."
+  },
+  "plugins": [
+    {
+      "name": "ai-no",
+      "source": "./plugins/ai-no",
+      "description": "Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural, human prose."
+    },
+    {
+      "name": "build-bouncer",
+      "source": "./plugins/build-bouncer",
+      "description": "Runs build, test, restore, lint, and clean commands with quiet flags and error-only output across 7 ecosystems."
+    },
+    {
+      "name": "noti-toasti-mac",
+      "source": "./plugins/noti-toasti-mac",
+      "description": "Native macOS banner notifications with sound when agent input is needed or a turn stops (supports WSL delegation)."
+    },
+    {
+      "name": "noti-toasti-windows",
+      "source": "./plugins/noti-toasti-windows",
+      "description": "Native Windows toast banner notifications with sound when agent input is needed or a turn stops (supports Windows & WSL)."
+    }
+  ]
+}

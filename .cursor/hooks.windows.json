@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File plugins\\noti-toasti-windows\\scripts\\noti-toasti-windows.ps1 -Harness cursor",
+        "timeout": 10
+      }
+    ]
+  }
+}

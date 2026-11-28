@@ -44,21 +44,39 @@ Local:
 - **Subtitle:** Project directory name
 - **Body:** Event reason + agent path
 
+## Other AI tools
+
+`scripts/noti-toasti-mac.sh` also accepts `--harness antigravity|codex|cursor|opencode` (or auto-detects from the hook JSON payload on stdin) and emits the JSON stdout expected by each harness (`{"decision":"allow"}` for Antigravity `Stop`, `{}` for Codex/Cursor). On WSL it delegates to `noti-toasti-windows.ps1`.
+
+Ready-made configs live at the repo root:
+- **Antigravity:** `.agents/hooks.json` or copy this folder to `~/.gemini/config/plugins/noti-toasti-mac` (uses root `hooks.json`)
+- **Codex:** `.codex/hooks.json` (`Stop` and `PermissionRequest`)
+- **Cursor:** `.cursor/hooks.json` (`stop`)
+- **OpenCode:** `.opencode/plugins/noti-toasti.js` (`session.idle`, `session.error`, `permission.asked`)
+
 ## Configuration
 
 Set in `~/.zshrc` or `~/.bashrc`:
 
 | Variable | Default | Description |
 |---|---|---|
-| `CLAUDE_NOTI_SOUND` | `Glass` | System sound name (`Ping`, `Hero`, `Submarine`, `Blow`, `Bottle`, `Pop`, etc.) |
-| `CLAUDE_NOTI_AFPLAY` | `0` | Set to `1` to also play audio via `/usr/bin/afplay` |
+| `NOTI_SOUND` / `CLAUDE_NOTI_SOUND` | `Glass` | System sound name (`Ping`, `Hero`, `Submarine`, `Blow`, `Bottle`, `Pop`, etc.) |
+| `NOTI_AFPLAY` / `CLAUDE_NOTI_AFPLAY` | `0` | Set to `1` to also play audio via `/usr/bin/afplay` |
 
 ## File Structure
 
 ```
 noti-toasti-mac/
 ├── .claude-plugin/plugin.json
+├── .codex-plugin/
+│   ├── hooks.json
+│   └── plugin.json
+├── .cursor-plugin/
+│   ├── hooks.json
+│   └── plugin.json
 ├── hooks/hooks.json
+├── hooks.json
+├── plugin.json
 ├── scripts/noti-toasti-mac.sh
 └── README.md
 ```

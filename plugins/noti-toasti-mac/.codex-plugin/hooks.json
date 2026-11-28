@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'r=\"${PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=\".\"; s=\"$r/scripts/noti-toasti-mac.sh\"; [ -f \"$s\" ] || s=\"plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh\"; exec bash \"$s\" --harness codex'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'r=\"${PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=\".\"; s=\"$r/scripts/noti-toasti-mac.sh\"; [ -f \"$s\" ] || s=\"plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh\"; exec bash \"$s\" --harness codex'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

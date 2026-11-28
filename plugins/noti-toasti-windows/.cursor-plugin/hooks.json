@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (([Environment]::GetEnvironmentVariable('CURSOR_PLUGIN_ROOT'), '.' -ne '')[0]) 'scripts\\noti-toasti-windows.ps1') -Harness cursor\"",
+        "timeout": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "description": "s10i notification hooks for Codex (macOS, WSL, Linux)",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 's=\"plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh\"; [ -f \"$s\" ] || s=\"$(git rev-parse --show-toplevel 2>/dev/null)/$s\"; exec bash \"$s\" --harness codex'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 's=\"plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh\"; [ -f \"$s\" ] || s=\"$(git rev-parse --show-toplevel 2>/dev/null)/$s\"; exec bash \"$s\" --harness codex'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

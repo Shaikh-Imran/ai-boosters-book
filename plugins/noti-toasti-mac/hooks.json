@@ -1,0 +1,11 @@
+{
+  "noti-toasti-mac": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bash ./scripts/noti-toasti-mac.sh --harness antigravity",
+        "timeout": 10
+      }
+    ]
+  }
+}

@@ -4,15 +4,20 @@
   <h1>s10i-claude-plugins</h1>
 
   <p>
-    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-blue.svg" alt="Version" /></a>
+    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-blue.svg" alt="Version" /></a>
     <a href="https://claude.ai/code"><img src="https://img.shields.io/badge/Claude_Code-Plugin-6B4FBB?logo=anthropic&logoColor=white" alt="Claude Code Plugin" /></a>
+    <a href="https://antigravity.google"><img src="https://img.shields.io/badge/Antigravity-Skill-4285F4?logo=google&logoColor=white" alt="Antigravity Skill" /></a>
+    <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Standard-00B4D8" alt="Agent Skills Standard" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT" /></a>
     <a href="#available-plugins"><img src="https://img.shields.io/badge/plugins-6-orange.svg" alt="Plugins" /></a>
     <a href="#available-plugins"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" alt="Platform" /></a>
   </p>
 
   <p>
-    <a href="https://claude.ai/code">Claude Code</a> plugins by <b>Imran Shaikh</b> (<a href="https://github.com/shaikh-imran">@Shaikh-Imran</a>).
+    Productivity plugins and skills for AI coding agents by <b>Imran Shaikh</b> (<a href="https://github.com/shaikh-imran">@Shaikh-Imran</a>).
+  </p>
+  <p>
+    Works with <a href="https://claude.ai/code">Claude Code</a> · <a href="https://antigravity.google">Antigravity</a> · <a href="https://github.com/openai/codex">Codex</a> · <a href="https://opencode.ai">OpenCode</a> · <a href="https://cursor.com">Cursor</a> · <a href="https://github.com/features/copilot">Copilot</a> and any tool supporting the <a href="https://agentskills.io">Agent Skills</a> standard.
   </p>
 </div>
 
@@ -20,10 +25,13 @@
 
 ## Table of Contents
 
-- [Adding this Marketplace](#adding-this-marketplace)
+- [Cross-platform skills (all tools)](#cross-platform-skills)
+- [Notification hooks across harnesses](#notification-hooks-across-harnesses)
+- [Adding this Marketplace (Claude Code)](#adding-this-marketplace)
   - [Alternate way to Add this Marketplace](#alternate-way-to-add-this-marketplace)
-- [Available Plugins](#available-plugins)
-- [Plugin Details](#plugin-details)
+- [Using with other AI tools](#using-with-other-ai-tools)
+- [Available Plugins (Claude Code)](#available-plugins-claude-code)
+- [Plugin Details (Claude Code)](#plugin-details-claude-code)
   - [noti-toasti-mac](#noti-toasti-mac)
   - [noti-toasti-windows](#noti-toasti-windows)
   - [metero](#metero)
@@ -32,6 +40,55 @@
   - [build-bouncer](#build-bouncer)
 - [Changelog](#changelog)
 - [License](#license)
+
+---
+
+## Cross-platform skills
+
+These skills follow the [Agent Skills](https://agentskills.io) open standard and work in **any** tool that discovers `SKILL.md` files, including Antigravity, Claude Code, Codex, OpenCode, Cursor, Copilot, and others.
+
+| Skill | Description | Location |
+|---|---|---|
+| [`ai-no`](./plugins/ai-no/skills/ai-no/SKILL.md) | Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural prose | `plugins/ai-no/skills/ai-no/` |
+| [`build-bouncer`](./plugins/build-bouncer/skills/build-bouncer/SKILL.md) | Runs build, test, lint, and clean commands with quiet flags and error-only output across 7 ecosystems | `plugins/build-bouncer/skills/build-bouncer/` |
+
+### Marketplace and plugin layout
+
+Every shared plugin lives once under `plugins/` with no symlinks or duplicated `SKILL.md` files. Platform catalogs and discovery configs point directly into `plugins/`:
+
+```text
+s10i-claude-plugins/
+├── .claude-plugin/marketplace.json     # Claude Code catalog (all 6 plugins)
+├── .agents/plugins/marketplace.json    # OpenAI Codex catalog (portable plugins)
+├── .agents/skills.json                 # Antigravity skill paths -> plugins/*/skills
+├── .cursor-plugin/marketplace.json     # Cursor catalog (portable plugins)
+├── opencode.json                       # OpenCode skill paths -> plugins/*/skills
+├── AGENTS.md                           # Universal agent instructions
+└── plugins/<name>/                     # ai-no, build-bouncer, noti-toasti-{mac,windows}
+    ├── plugin.json                     # Open Agent Plugins 1.0 manifest (portable)
+    ├── .claude-plugin/plugin.json      # Claude Code overrides (hooks, commands)
+    ├── .codex-plugin/plugin.json       # Codex overrides (skills, hooks, UI)
+    ├── .cursor-plugin/plugin.json      # Cursor overrides (skills, hooks, category)
+    └── skills/<name>/SKILL.md          # Single shared skill instructions
+```
+
+`namer-cr` and `metero` rely on Claude Code's TSX UI API (`$.ui.ask`, `ui.render`) and remain listed only in `.claude-plugin/marketplace.json`.
+
+---
+
+## Notification hooks across harnesses
+
+`noti-toasti-mac` and `noti-toasti-windows` include hook configs for Antigravity, Codex, Cursor, and OpenCode alongside Claude Code. `noti-toasti-mac.sh` sends `osascript` banners on macOS and delegates to `noti-toasti-windows.ps1` on WSL.
+
+| Harness | Config file | Event(s) hooked | Notes |
+|---|---|---|---|
+| **Claude Code** | `plugins/noti-toasti-*/hooks/hooks.json` | `Notification` | Installed via `/plugin install` |
+| **Antigravity** | `.agents/hooks.json` or `plugins/noti-toasti-*/hooks.json` | `Stop` | Enable `noti-toasti-windows` in `.agents/hooks.json` on native Windows |
+| **OpenAI Codex** | `.codex/hooks.json` and `.codex-plugin/hooks.json` | `Stop`, `PermissionRequest` | Copy `.codex/hooks.windows.json` over `.codex/hooks.json` on native Windows; approve via `/hooks` |
+| **Cursor** | `.cursor/hooks.json` and `.cursor-plugin/hooks.json` | `stop` | Copy `.cursor/hooks.windows.json` over `.cursor/hooks.json` on native Windows |
+| **OpenCode** | `.opencode/plugins/noti-toasti.js` | `session.idle`, `session.error`, `permission.asked` | Auto-detects macOS, Windows, and WSL |
+
+> **Claude Code only:** `namer-cr` and `metero` require Claude Code's TSX UI API (`$.ui.ask`, `ui.render`) and are excluded from cross-platform catalogs.
 
 ---
 
@@ -55,7 +112,80 @@ git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
 
 ---
 
-## Available Plugins
+## Using with other AI tools
+
+### Antigravity / Gemini CLI
+
+Skills load directly from `plugins/ai-no/skills` and `plugins/build-bouncer/skills` via `.agents/skills.json`, and workspace `Stop` notifications run via `.agents/hooks.json`.
+
+```bash
+git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
+cd s10i-claude-plugins
+```
+
+On native Windows (without bash), set `"noti-toasti-mac": { "enabled": false }` and `"noti-toasti-windows": { "enabled": true }` in `.agents/hooks.json`.
+
+To install globally for all workspaces:
+
+```bash
+# Skills
+cp -r plugins/ai-no/skills/ai-no ~/.gemini/config/skills/ai-no
+mkdir -p ~/.gemini/config/plugins/build-bouncer
+cp -r plugins/build-bouncer/{plugin.json,skills,references} ~/.gemini/config/plugins/build-bouncer/
+
+# Notification plugin (macOS)
+cp -r plugins/noti-toasti-mac ~/.gemini/config/plugins/noti-toasti-mac
+
+# Notification plugin (Windows: copy plugins/noti-toasti-windows to %USERPROFILE%\.gemini\config\plugins\noti-toasti-windows)
+```
+
+### OpenAI Codex
+
+Codex discovers the repo catalog via `.agents/plugins/marketplace.json` (using each plugin's `.codex-plugin/plugin.json`) and workspace hooks via `.codex/hooks.json` (`Stop`, `PermissionRequest`). Run `/hooks` in Codex to trust project hooks.
+
+On native Windows without bash, copy `.codex/hooks.windows.json` over `.codex/hooks.json`.
+
+To install skills globally:
+
+```bash
+cp -r plugins/ai-no/skills/ai-no ~/.codex/skills/ai-no
+cp -r plugins/build-bouncer/skills/build-bouncer ~/.codex/skills/build-bouncer
+mkdir -p ~/.codex/references && cp -r plugins/build-bouncer/references/* ~/.codex/references/
+```
+
+For global Codex notifications, copy `plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh` (or `noti-toasti-windows.ps1`) and point `~/.codex/hooks.json` at its path with `--harness codex`.
+
+### OpenCode
+
+OpenCode reads skills directly from `plugins/*/skills` via `opencode.json` and notification hooks from `.opencode/plugins/noti-toasti.js` (auto-detects macOS, Windows, and WSL).
+
+To install globally:
+
+```bash
+cp -r plugins/ai-no/skills/ai-no ~/.config/opencode/skills/ai-no
+cp -r plugins/build-bouncer/skills/build-bouncer ~/.config/opencode/skills/build-bouncer
+mkdir -p ~/.config/opencode/references && cp -r plugins/build-bouncer/references/* ~/.config/opencode/references/
+mkdir -p ~/.config/opencode/plugins
+cp .opencode/plugins/noti-toasti.js ~/.config/opencode/plugins/noti-toasti.js
+```
+
+### Cursor
+
+Cursor discovers plugins from `.cursor-plugin/marketplace.json` (using each plugin's `.cursor-plugin/plugin.json`), project instructions from `AGENTS.md`, and turn completion notifications from `.cursor/hooks.json`. On native Windows without bash, copy `.cursor/hooks.windows.json` over `.cursor/hooks.json`.
+
+### GitHub Copilot
+
+Copilot reads `.github/copilot-instructions.md`, which points to `plugins/ai-no/skills/ai-no/SKILL.md` and `plugins/build-bouncer/skills/build-bouncer/SKILL.md`.
+
+### Any other Agent Skills-compatible tool
+
+Point the tool's skill discovery path at `plugins/ai-no/skills` and `plugins/build-bouncer/skills` (or copy the `plugins/<name>/` directory).
+
+---
+
+## Available Plugins (Claude Code)
+
+These plugins use Claude Code's plugin system (hooks, mods, subagents). For cross-platform skills usable in any tool, see [Cross-platform skills](#cross-platform-skills) above.
 
 | Plugin | Description | Platform | Install |
 |---|---|---|---|
@@ -68,7 +198,7 @@ git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
 
 ---
 
-## Plugin Details
+## Plugin Details (Claude Code)
 
 ### [noti-toasti-mac](./plugins/noti-toasti-mac)
 

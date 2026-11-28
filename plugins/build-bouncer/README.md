@@ -50,8 +50,13 @@ On failure, it returns the command, exit code, and only the relevant error lines
 build-bouncer/
 ├── .claude-plugin/
 │   └── plugin.json
+├── .codex-plugin/
+│   └── plugin.json
+├── .cursor-plugin/
+│   └── plugin.json
 ├── agents/
 │   └── build-bouncer.md
+├── plugin.json
 ├── references/
 │   ├── c-cpp.md
 │   ├── dotnet.md

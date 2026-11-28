@@ -1,8 +1,8 @@
 {
-  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "noti-toasti-windows",
   "version": "0.1.0",
-  "description": "Windows toast banner notifications with sound for Claude Code when user input is needed or notifications are triggered (supports Windows and WSL).",
+  "description": "Windows toast banner notifications with sound when user input is needed or a turn stops (supports native Windows and WSL).",
   "author": {
     "name": "Imran Shaikh",
     "email": "imran@coderstea.in"
@@ -15,8 +15,6 @@
     "toast",
     "windows",
     "wsl",
-    "powershell",
-    "claude-code"
-  ],
-  "hooks": "./hooks/hooks.json"
+    "powershell"
+  ]
 }

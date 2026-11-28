@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "build-bouncer",
+  "version": "0.1.0",
+  "description": "Runs build, test, restore, lint, and clean commands with quiet flags and error-only output, keeping verbose info and progress logs out of context.",
+  "author": {
+    "name": "Imran Shaikh",
+    "email": "imran@coderstea.in"
+  },
+  "homepage": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "repository": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "build-bouncer",
+    "build",
+    "test",
+    "restore",
+    "lint",
+    "clean",
+    "quiet",
+    "error-only",
+    "context",
+    "npm",
+    "dotnet",
+    "maven",
+    "gradle",
+    "go",
+    "cargo",
+    "pytest",
+    "cmake"
+  ]
+}

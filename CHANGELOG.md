@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.6.0] - 2026-11-28
+
+### Added
+
+- Multi-marketplace plugin architecture with no symlinks or duplicated `SKILL.md` files:
+  - Open Agent Plugins 1.0 root `plugin.json` manifests for `ai-no`, `build-bouncer`, `noti-toasti-mac`, and `noti-toasti-windows`
+  - OpenAI Codex marketplace (`.agents/plugins/marketplace.json`) and per-plugin `.codex-plugin/plugin.json` + `.codex-plugin/hooks.json`
+  - Cursor marketplace (`.cursor-plugin/marketplace.json`) and per-plugin `.cursor-plugin/plugin.json` + `.cursor-plugin/hooks.json`
+  - Antigravity skill discovery config (`.agents/skills.json`) and workspace hooks (`.agents/hooks.json`, plugin-root `hooks.json`)
+  - OpenCode skill path config (`opencode.json`) and event plugin (`.opencode/plugins/noti-toasti.js`)
+  - GitHub Copilot instructions (`.github/copilot-instructions.md`) and universal `AGENTS.md` at project root
+- Multi-harness notification support in `noti-toasti-mac.sh` and `noti-toasti-windows.ps1` across Claude Code, Antigravity, Codex (`.codex/hooks.json`), Cursor (`.cursor/hooks.json`), and OpenCode
+
+### Changed
+
+- Updated `plugins/build-bouncer/skills/build-bouncer/SKILL.md` so non-Claude harnesses fall back directly to `../../references/*.md` when the `build-bouncer` subagent is unavailable
+- Kept `metero` and `namer-cr` scoped to `.claude-plugin/marketplace.json` only
+
 ## [0.5.0] - 2026-11-28
 
 ### Added

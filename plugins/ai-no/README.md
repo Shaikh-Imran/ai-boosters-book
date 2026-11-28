@@ -49,6 +49,11 @@ Once installed, the `ai-no` skill can be invoked whenever you need to clean up A
 ai-no/
 ├── .claude-plugin/
 │   └── plugin.json
+├── .codex-plugin/
+│   └── plugin.json
+├── .cursor-plugin/
+│   └── plugin.json
+├── plugin.json
 ├── skills/
 │   └── ai-no/
 │       └── SKILL.md

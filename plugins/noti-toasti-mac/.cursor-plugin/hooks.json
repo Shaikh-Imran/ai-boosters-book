@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": "bash -c 'r=\"${CURSOR_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=\".\"; s=\"$r/scripts/noti-toasti-mac.sh\"; [ -f \"$s\" ] || s=\"plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh\"; exec bash \"$s\" --harness cursor'",
+        "timeout": 10
+      }
+    ]
+  }
+}

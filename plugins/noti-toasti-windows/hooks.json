@@ -1,0 +1,11 @@
+{
+  "noti-toasti-windows": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\noti-toasti-windows.ps1 -Harness antigravity",
+        "timeout": 10
+      }
+    ]
+  }
+}

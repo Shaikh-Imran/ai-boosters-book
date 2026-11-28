@@ -1,0 +1,6 @@
+{
+  "entries": [
+    { "path": "plugins/ai-no/skills" },
+    { "path": "plugins/build-bouncer/skills" }
+  ]
+}

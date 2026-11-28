@@ -1,0 +1,22 @@
+{
+  "name": "noti-toasti-mac",
+  "displayName": "noti-toasti-mac",
+  "version": "0.1.0",
+  "description": "macOS native banner notifications with sound and agent context when user input is needed or a turn stops (delegates to Windows toast on WSL).",
+  "author": {
+    "name": "Imran Shaikh",
+    "email": "imran@coderstea.in"
+  },
+  "homepage": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "repository": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "license": "MIT",
+  "category": "Productivity",
+  "keywords": [
+    "notification",
+    "macos",
+    "toast",
+    "banner",
+    "sound"
+  ],
+  "hooks": "./.cursor-plugin/hooks.json"
+}

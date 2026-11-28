@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (([Environment]::GetEnvironmentVariable('PLUGIN_ROOT'), '.' -ne '')[0]) 'scripts\\noti-toasti-windows.ps1') -Harness codex\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (([Environment]::GetEnvironmentVariable('PLUGIN_ROOT'), '.' -ne '')[0]) 'scripts\\noti-toasti-windows.ps1') -Harness codex\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "build-bouncer",
+  "version": "0.1.0",
+  "description": "Runs build, test, restore, lint, and clean commands with quiet flags and error-only output, keeping verbose info and progress logs out of context.",
+  "author": {
+    "name": "Imran Shaikh",
+    "email": "imran@coderstea.in"
+  },
+  "homepage": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "repository": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "build-bouncer",
+    "build",
+    "test",
+    "lint",
+    "quiet",
+    "error-only"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "build-bouncer",
+    "shortDescription": "Run build, test, and lint commands with error-only output",
+    "longDescription": "Runs build, test, restore, lint, and clean commands across Node, .NET, Java, Go, Rust, Python, and C/C++ with quiet flags and filtered error output.",
+    "developerName": "Imran Shaikh",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read"],
+    "websiteURL": "https://github.com/shaikh-imran/s10i-claude-plugins"
+  }
+}

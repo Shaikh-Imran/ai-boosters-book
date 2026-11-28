@@ -15,4 +15,24 @@ Put these in the prompt:
 
 Relay its report as is. If the build failed, diagnose and fix from the error lines it returned. Start the agent again to re-run.
 
-If the `build-bouncer` agent isn't available, run the command yourself with the tool's quiet flag (eg: `-q`, `--silent`, `-v q`) and report only errors and the exit code—unless the user/caller requested another log level or custom flags, or the quiet flags aren't supported (in which case run with the default or given flags).
+If the `build-bouncer` agent isn't available, run the build tool yourself with quiet flags so only errors appear in context:
+
+1. **Errors only by default.** Drop info, progress bars, download logs, banners, timing, and success lines.
+2. **Warnings stay hidden** unless the caller asked for them or the build fails because of warnings (`-Werror`, `TreatWarningsAsErrors`, `-D warnings`).
+3. **Overrides and fallback.** If the user asks for `verbose`, `full log`, `show warnings`, `debug`, or passes custom flags, run with those instead. If a quiet flag isn't supported, run with default flags and filter errors.
+4. **Exit code is the verdict.** Read `${PIPESTATUS[0]}` in bash (`$LASTEXITCODE` in PowerShell), never `grep`'s exit code. Cap output at 60 lines (`tail -n 60` or `head` when root cause is first).
+5. **Use project wrappers** when present (`./gradlew`, `./mvnw`, or the lockfile's package manager) and don't edit build config.
+
+Find the project type and read only the matching guide:
+
+| Marker file | Guide |
+|---|---|
+| `package.json` | [node.md](../../references/node.md) |
+| `*.csproj`, `*.sln`, `*.fsproj` | [dotnet.md](../../references/dotnet.md) |
+| `pom.xml`, `build.gradle`, `build.gradle.kts` | [java.md](../../references/java.md) |
+| `go.mod` | [go.md](../../references/go.md) |
+| `Cargo.toml` | [rust.md](../../references/rust.md) |
+| `pyproject.toml`, `requirements.txt`, `setup.py` | [python.md](../../references/python.md) |
+| `Makefile`, `CMakeLists.txt` | [c-cpp.md](../../references/c-cpp.md) |
+
+Report on success as `✅ <command> passed (<n>s)` and on failure as `❌ <command> failed (exit <code>)` followed by the error lines.

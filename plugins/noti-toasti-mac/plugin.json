@@ -1,8 +1,8 @@
 {
-  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "noti-toasti-mac",
   "version": "0.1.0",
-  "description": "macOS native banner notifications with sound and agent context (name and path) for Claude Code when user input is needed or notifications are triggered.",
+  "description": "macOS native banner notifications with sound and agent context (name and path) when user input is needed or a turn stops (delegates to Windows toast on WSL).",
   "author": {
     "name": "Imran Shaikh",
     "email": "imran@coderstea.in"
@@ -17,8 +17,6 @@
     "toast",
     "banner",
     "sound",
-    "agent",
-    "claude-code"
-  ],
-  "hooks": "./hooks/hooks.json"
+    "agent"
+  ]
 }

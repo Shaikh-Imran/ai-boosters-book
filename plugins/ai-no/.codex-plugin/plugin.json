@@ -1,0 +1,29 @@
+{
+  "name": "ai-no",
+  "version": "0.1.0",
+  "description": "Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural, human prose while preserving meaning and facts.",
+  "author": {
+    "name": "Imran Shaikh",
+    "email": "imran@coderstea.in"
+  },
+  "homepage": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "repository": "https://github.com/shaikh-imran/s10i-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ai-no",
+    "writing",
+    "prose",
+    "humanizer",
+    "editing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ai-no",
+    "shortDescription": "Rewrite AI prose into direct, natural human text",
+    "longDescription": "Removes AI writing patterns, stacked hedges, corporate filler, and robotic phrasing while preserving facts, code blocks, and identifiers.",
+    "developerName": "Imran Shaikh",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read"],
+    "websiteURL": "https://github.com/shaikh-imran/s10i-claude-plugins"
+  }
+}

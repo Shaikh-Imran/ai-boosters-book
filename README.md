@@ -4,10 +4,10 @@
   <h1>s10i-claude-plugins</h1>
 
   <p>
-    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-blue.svg" alt="Version" /></a>
+    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-blue.svg" alt="Version" /></a>
     <a href="https://claude.ai/code"><img src="https://img.shields.io/badge/Claude_Code-Plugin-6B4FBB?logo=anthropic&logoColor=white" alt="Claude Code Plugin" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT" /></a>
-    <a href="#available-plugins"><img src="https://img.shields.io/badge/plugins-5-orange.svg" alt="Plugins" /></a>
+    <a href="#available-plugins"><img src="https://img.shields.io/badge/plugins-6-orange.svg" alt="Plugins" /></a>
     <a href="#available-plugins"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" alt="Platform" /></a>
   </p>
 
@@ -29,6 +29,7 @@
   - [metero](#metero)
   - [namer-cr](#namer-cr)
   - [ai-no](#ai-no)
+  - [build-bouncer](#build-bouncer)
 - [Changelog](#changelog)
 - [License](#license)
 
@@ -63,6 +64,7 @@ git clone https://github.com/shaikh-imran/s10i-claude-plugins.git
 | [`metero`](./plugins/metero) | Live context meter above the prompt — tokens, cost, model, rate limits, and git branch with responsive layout | Any | `/plugin install metero@s10i-claude-plugins` |
 | [`namer-cr`](./plugins/namer-cr) | Prompts for a session name (git-branch-aware) and chat color on startup | Any | `/plugin install namer-cr@s10i-claude-plugins` |
 | [`ai-no`](./plugins/ai-no) | Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural prose | Any | `/plugin install ai-no@s10i-claude-plugins` |
+| [`build-bouncer`](./plugins/build-bouncer) | Runs build, test, restore, lint, and clean commands via a Haiku subagent with error-only output | Any | `/plugin install build-bouncer@s10i-claude-plugins` |
 
 ---
 
@@ -137,6 +139,16 @@ A skill that Removes AI writing patterns, empty corporate buzzwords, and robotic
 ```
 
 → [Docs](./plugins/ai-no/README.md)
+
+### [build-bouncer](./plugins/build-bouncer)
+
+Delegates build, test, restore, lint, and clean commands (`npm`/`yarn`/`pnpm`/`bun`, `dotnet`, Maven, Gradle, Go, Cargo, `pip`/`pytest`, `make`/CMake) to a dedicated Haiku subagent with quiet flags and error-only output, keeping verbose info and progress logs out of your main context.
+
+```bash
+/plugin install build-bouncer@s10i-claude-plugins
+```
+
+→ [Docs](./plugins/build-bouncer/README.md)
 
 ---
 

@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "s10i-claude-plugins",
-  "description": "Collection of Claude plugins by Imran Shaikh (@shaikh-imran)",
+  "description": "Collection of Claude plugins to Boost the productivity.",
   "owner": {
     "name": "Imran Shaikh",
     "email": "imran@coderstea.in"
   },
   "metadata": {
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
@@ -63,6 +63,17 @@
         "email": "imran@coderstea.in"
       },
       "source": "./plugins/ai-no",
+      "category": "productivity"
+    },
+    {
+      "name": "build-bouncer",
+      "description": "Skill & Agent. Runs build, test, restore, lint, and clean commands via a subagent with error-only output, keeping verbose logs out of context",
+      "version": "0.1.0",
+      "author": {
+        "name": "Imran Shaikh",
+        "email": "imran@coderstea.in"
+      },
+      "source": "./plugins/build-bouncer",
       "category": "productivity"
     }
   ]

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0] - 2026-11-28
+
+### Added
+
+- `build-bouncer` — skill and Haiku subagent that runs build, test, restore, lint, and clean commands with quiet flags and error-only output, keeping verbose logs out of the main context
+
 ## [0.4.0] - 2026-11-27
 
 ### Changed

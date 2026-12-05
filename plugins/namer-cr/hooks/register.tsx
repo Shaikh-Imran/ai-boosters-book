@@ -1,7 +1,7 @@
 import type { Register, EngineInterface } from "claude-code";
 
 const SKIP = "Skip";
-const RANDOM = "Random";
+const RANDOM = "Random Color";
 // Colors accepted by the built-in /color command.
 const COLORS = [
   "red",
@@ -76,7 +76,7 @@ export const register: Register = (on) => {
           `Chat color? (pick Other to type any of: ${COLORS.join(", ")}; blank = random)`,
           {
             header: "Color",
-            options: [...COLORS.slice(0, 3), RANDOM],
+            options: [RANDOM, ...COLORS.slice(0, 3)],
           },
         )
       )

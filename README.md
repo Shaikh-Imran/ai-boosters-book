@@ -4,7 +4,7 @@
   <h1>ai-boosters-book</h1>
 
   <p>
-    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-blue.svg" alt="Version" /></a>
+    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.1-blue.svg" alt="Version" /></a>
     <a href="https://claude.ai/code"><img src="https://img.shields.io/badge/Claude_Code-Plugin-6B4FBB?logo=anthropic&logoColor=white" alt="Claude Code Plugin" /></a>
     <a href="https://antigravity.google"><img src="https://img.shields.io/badge/Antigravity-Skill-4285F4?logo=google&logoColor=white" alt="Antigravity Skill" /></a>
     <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Standard-00B4D8" alt="Agent Skills Standard" /></a>

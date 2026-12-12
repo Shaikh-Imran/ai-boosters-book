@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.7.1] - 2026-12-12
+
+### Changed
+
+- `ai-no` (`0.1.1`): tightened `plugins/ai-no/skills/ai-no/SKILL.md` (78 to 56 lines, 775 to 730 words) by merging overlapping `Scope`, `Principles`, `Process`, and `Score` sections, fixing the `Filter:` typo to `Filler:`, and removing repetitive fragment endings while keeping all pattern lists and the 35/50 scoring threshold
+
 ## [0.7.0] - 2026-12-12
 
 ### Added

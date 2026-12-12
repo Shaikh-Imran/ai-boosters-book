@@ -7,7 +7,7 @@
     "email": "imran@coderstea.in"
   },
   "metadata": {
-    "version": "0.7.0"
+    "version": "0.7.1"
   },
   "plugins": [
     {
@@ -57,7 +57,7 @@
     {
       "name": "ai-no",
       "description": "Skill. Removes AI writing patterns and corporate filler from text, rewriting it into direct, natural, human prose",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Imran Shaikh",
         "email": "imran@coderstea.in"

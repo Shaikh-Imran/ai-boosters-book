@@ -1,15 +1,15 @@
 # ai-no
 
-Remove AI writing patterns, corporate filler, and robotic phrasing from text — rewriting it into direct, natural, human prose.
+Remove AI writing patterns, corporate filler, and robotic phrasing from text, rewriting it into direct, natural prose.
 
 Designed for drafting, editing, and reviewing prose in pull requests, documentation, design docs, emails, chat messages, and notes.
 
 ## Features
 
-- ✍️ **Human-like prose**: Strips AI vocabulary, stacked hedges, empty signposting, and corporate buzzwords.
-- 🎯 **Factual precision**: Preserves every fact, technical detail, and intended tone — fixes text in place without inventing details.
-- 🛡️ **Code & syntax safe**: Leaves code, commands, identifiers, URLs, quotes, and domain terminology untouched.
-- ⚡ **Zero dependencies**: Pure Claude Code skill — no external scripts or setup required.
+- **Human prose:** strips AI vocabulary, stacked hedges, empty signposting, and corporate buzzwords.
+- **Factual precision:** preserves every fact, technical detail, and intended tone, fixing text in place without inventing details.
+- **Code and syntax safe:** leaves code, commands, identifiers, URLs, quotes, and domain terms untouched.
+- **Zero dependencies:** pure Agent Skill with no external scripts or setup required.
 
 ## Install
 

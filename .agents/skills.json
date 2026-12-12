@@ -1,6 +1,7 @@
 {
   "entries": [
     { "path": "plugins/ai-no/skills" },
-    { "path": "plugins/build-bouncer/skills" }
+    { "path": "plugins/build-bouncer/skills" },
+    { "path": "plugins/spek-treck/skills" }
   ]
 }

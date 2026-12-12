@@ -1,0 +1,24 @@
+{
+  "name": "spek-treck",
+  "displayName": "spek-treck",
+  "version": "0.1.0",
+  "description": "Interactive orchestrator skill with six bundled agents that takes a change from research through planning, validation, implementation, verification, and review.",
+  "author": {
+    "name": "Imran Shaikh",
+    "email": "imran@coderstea.in"
+  },
+  "homepage": "https://github.com/shaikh-imran/ai-boosters-book",
+  "repository": "https://github.com/shaikh-imran/ai-boosters-book",
+  "license": "MIT",
+  "category": "Productivity",
+  "keywords": [
+    "spek-treck",
+    "orchestrator",
+    "planning",
+    "research",
+    "implementation",
+    "verification",
+    "review"
+  ],
+  "skills": "./skills/"
+}

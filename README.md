@@ -4,12 +4,12 @@
   <h1>ai-boosters-book</h1>
 
   <p>
-    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-blue.svg" alt="Version" /></a>
+    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-blue.svg" alt="Version" /></a>
     <a href="https://claude.ai/code"><img src="https://img.shields.io/badge/Claude_Code-Plugin-6B4FBB?logo=anthropic&logoColor=white" alt="Claude Code Plugin" /></a>
     <a href="https://antigravity.google"><img src="https://img.shields.io/badge/Antigravity-Skill-4285F4?logo=google&logoColor=white" alt="Antigravity Skill" /></a>
     <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Standard-00B4D8" alt="Agent Skills Standard" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT" /></a>
-    <a href="#available-plugins"><img src="https://img.shields.io/badge/plugins-6-orange.svg" alt="Plugins" /></a>
+    <a href="#available-plugins"><img src="https://img.shields.io/badge/plugins-7-orange.svg" alt="Plugins" /></a>
     <a href="#available-plugins"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" alt="Platform" /></a>
   </p>
 
@@ -33,6 +33,7 @@
   - [namer-cr](#namer-cr)
   - [ai-no](#ai-no)
   - [build-bouncer](#build-bouncer)
+  - [spek-treck](#spek-treck)
 - [Installation](#installation)
   - [Claude Code](#claude-code)
   - [Antigravity](#antigravity)
@@ -57,6 +58,7 @@
 | [`namer-cr`](./plugins/namer-cr) | Prompts for a session name and chat color on startup, with suggestions from the git branch | Claude Code | Any |
 | [`ai-no`](./plugins/ai-no) | Removes AI writing patterns and filler from prose without changing facts, tone, or code | Claude Code, Antigravity, Codex\*, Cursor\*, OpenCode\*, Copilot\*, Agent Skills\* | Any |
 | [`build-bouncer`](./plugins/build-bouncer) | Runs build, test, restore, lint, and clean commands with quiet flags and error-only output (uses a Haiku subagent in Claude Code) | Claude Code, Antigravity, Codex\*, Cursor\*, OpenCode\*, Copilot\*, Agent Skills\* | Any |
+| [`spek-treck`](./plugins/spek-treck) | Interactive orchestrator with six bundled subagents that moves a change from research to reviewed, verified code | Claude Code, Antigravity, Codex\*, Cursor\*, OpenCode\*, Copilot\*, Agent Skills\* | Any |
 
 > \* Agents marked with an asterisk have not been tested yet.
 
@@ -156,6 +158,18 @@ See [build-bouncer docs](./plugins/build-bouncer/README.md) and [SKILL.md](./plu
 
 **Supported agents:** Claude Code, Antigravity, Codex\*, Cursor\*, OpenCode\*, Copilot\*, Agent Skills\*
 
+### [spek-treck](./plugins/spek-treck)
+
+`spek-treck` orchestrates a change from research through planning, validation, implementation, verification, and review using six bundled subagents (`do-research`, `do-plan`, `do-validate-plan`, `do-implement`, `do-verify`, `do-review`). It stores phase outputs and a resumable `flow-log.md` under `spek-treck/`, supports `auto` mode, retries failed builds up to 3 times, and asks pick-an-option questions when a decision is needed.
+
+```bash
+/plugin install spek-treck@ai-boosters-book
+```
+
+See [spek-treck docs](./plugins/spek-treck/README.md) and [SKILL.md](./plugins/spek-treck/skills/spek-treck/SKILL.md).
+
+**Supported agents:** Claude Code, Antigravity, Codex\*, Cursor\*, OpenCode\*, Copilot\*, Agent Skills\*
+
 ---
 
 ## Installation
@@ -178,7 +192,7 @@ git clone https://github.com/shaikh-imran/ai-boosters-book.git
 /plugin marketplace add /path/to/ai-boosters-book
 ```
 
-Then install any of the 6 plugins:
+Then install any of the 7 plugins:
 
 ```bash
 /plugin install <plugin-name>@ai-boosters-book
@@ -186,7 +200,7 @@ Then install any of the 6 plugins:
 
 ### Antigravity
 
-Antigravity loads skills from `plugins/ai-no/skills` and `plugins/build-bouncer/skills` through `.agents/skills.json`, and runs workspace `Stop` notifications through `.agents/hooks.json`.
+Antigravity loads skills from `plugins/ai-no/skills`, `plugins/build-bouncer/skills`, and `plugins/spek-treck/skills` through `.agents/skills.json`, and runs workspace `Stop` notifications through `.agents/hooks.json`.
 
 ```bash
 git clone https://github.com/shaikh-imran/ai-boosters-book.git
@@ -202,6 +216,8 @@ To install globally:
 cp -r plugins/ai-no/skills/ai-no ~/.gemini/config/skills/ai-no
 mkdir -p ~/.gemini/config/plugins/build-bouncer
 cp -r plugins/build-bouncer/{plugin.json,skills,references} ~/.gemini/config/plugins/build-bouncer/
+mkdir -p ~/.gemini/config/plugins/spek-treck
+cp -r plugins/spek-treck/{plugin.json,skills,agents} ~/.gemini/config/plugins/spek-treck/
 
 # Notification plugin (macOS)
 cp -r plugins/noti-toasti-mac ~/.gemini/config/plugins/noti-toasti-mac
@@ -221,6 +237,8 @@ To install skills globally:
 cp -r plugins/ai-no/skills/ai-no ~/.codex/skills/ai-no
 cp -r plugins/build-bouncer/skills/build-bouncer ~/.codex/skills/build-bouncer
 mkdir -p ~/.codex/references && cp -r plugins/build-bouncer/references/* ~/.codex/references/
+cp -r plugins/spek-treck/skills/spek-treck ~/.codex/skills/spek-treck
+mkdir -p ~/.codex/agents && cp -r plugins/spek-treck/agents/* ~/.codex/agents/
 ```
 
 For global Codex notifications, copy `plugins/noti-toasti-mac/scripts/noti-toasti-mac.sh` (or `noti-toasti-windows.ps1`) and point `~/.codex/hooks.json` to it with `--harness codex`.
@@ -235,6 +253,8 @@ To install globally:
 cp -r plugins/ai-no/skills/ai-no ~/.config/opencode/skills/ai-no
 cp -r plugins/build-bouncer/skills/build-bouncer ~/.config/opencode/skills/build-bouncer
 mkdir -p ~/.config/opencode/references && cp -r plugins/build-bouncer/references/* ~/.config/opencode/references/
+cp -r plugins/spek-treck/skills/spek-treck ~/.config/opencode/skills/spek-treck
+mkdir -p ~/.config/opencode/agents && cp -r plugins/spek-treck/agents/* ~/.config/opencode/agents/
 mkdir -p ~/.config/opencode/plugins
 cp .opencode/plugins/noti-toasti.js ~/.config/opencode/plugins/noti-toasti.js
 ```
@@ -248,7 +268,7 @@ Cursor reads plugins from `.cursor-plugin/marketplace.json` and each plugin's `.
 **Usable for:** GitHub Copilot, Gemini CLI, and any other tool that supports the [Agent Skills](https://agentskills.io) standard (`SKILL.md`).
 
 - **GitHub Copilot**: Reads `.github/copilot-instructions.md` in this repository, which points to `plugins/ai-no/skills/ai-no/SKILL.md` and `plugins/build-bouncer/skills/build-bouncer/SKILL.md`.
-- **All other Agent Skills tools (including Gemini CLI)**: Point your tool's skill discovery path at `plugins/ai-no/skills` and `plugins/build-bouncer/skills`, or copy `plugins/ai-no/` and `plugins/build-bouncer/` into your tool's skills/plugins directory.
+- **All other Agent Skills tools (including Gemini CLI)**: Point your tool's skill discovery path at `plugins/ai-no/skills`, `plugins/build-bouncer/skills`, and `plugins/spek-treck/skills`, or copy `plugins/ai-no/`, `plugins/build-bouncer/`, and `plugins/spek-treck/` into your tool's skills/plugins directory.
 
 ---
 
@@ -272,13 +292,13 @@ Shared plugins live under `plugins/` with no symlinks or duplicated `SKILL.md` f
 
 ```text
 ai-boosters-book/
-├── .claude-plugin/marketplace.json     # Claude Code catalog (all 6 plugins)
+├── .claude-plugin/marketplace.json     # Claude Code catalog (all 7 plugins)
 ├── .agents/plugins/marketplace.json    # OpenAI Codex catalog (portable plugins)
 ├── .agents/skills.json                 # Antigravity skill paths -> plugins/*/skills
 ├── .cursor-plugin/marketplace.json     # Cursor catalog (portable plugins)
 ├── opencode.json                       # OpenCode skill paths -> plugins/*/skills
 ├── AGENTS.md                           # Universal agent instructions
-└── plugins/<name>/                     # ai-no, build-bouncer, noti-toasti-{mac,windows}
+└── plugins/<name>/                     # ai-no, build-bouncer, spek-treck, noti-toasti-{mac,windows}
     ├── plugin.json                     # Open Agent Plugins 1.0 manifest (portable)
     ├── .claude-plugin/plugin.json      # Claude Code overrides (hooks, commands)
     ├── .codex-plugin/plugin.json       # Codex overrides (skills, hooks, UI)

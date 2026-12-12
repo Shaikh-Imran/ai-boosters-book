@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.7.0] - 2026-12-12
+
+### Added
+
+- `spek-treck`: interactive orchestrator skill with six bundled subagents (`do-research`, `do-plan`, `do-validate-plan`, `do-implement`, `do-verify`, `do-review`) that moves a change from research through planning, validation, implementation, verification, and review with resumable state in `spek-treck/flow-log.md`
+  - Registered across Claude Code (`.claude-plugin/marketplace.json`), Codex (`.agents/plugins/marketplace.json`), Cursor (`.cursor-plugin/marketplace.json`), Antigravity (`.agents/skills.json`), and OpenCode (`opencode.json`)
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

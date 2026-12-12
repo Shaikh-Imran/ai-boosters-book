@@ -27,6 +27,11 @@
       "name": "noti-toasti-windows",
       "source": "./plugins/noti-toasti-windows",
       "description": "Native Windows toast banner notifications with sound when agent input is needed or a turn stops (supports Windows & WSL)."
+    },
+    {
+      "name": "spek-treck",
+      "source": "./plugins/spek-treck",
+      "description": "Interactive orchestrator skill with six bundled agents that takes a change from research through planning, validation, implementation, verification, and review."
     }
   ]
 }

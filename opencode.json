@@ -3,7 +3,8 @@
   "skills": {
     "paths": [
       "plugins/ai-no/skills",
-      "plugins/build-bouncer/skills"
+      "plugins/build-bouncer/skills",
+      "plugins/spek-treck/skills"
     ]
   }
 }
